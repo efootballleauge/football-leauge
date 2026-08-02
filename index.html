@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Tournament Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+    <!-- Animated Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <header class="glass-panel main-header">
+        <div class="header-title">
+            <span class="logo-icon">🏆</span>
+            <h1>Elite Tournament Portal</h1>
+        </div>
+        <div class="header-controls">
+            <button id="themeToggle" class="btn icon-btn" title="Toggle Theme">🌓</button>
+            <button id="exportBtn" class="btn" title="Export as JSON">⬇️ Export</button>
+            <label for="importFile" class="btn" title="Import JSON">⬆️ Import</label>
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Left Panel: Settings & Teams -->
+        <section class="side-panel">
+            <div class="glass-panel settings-panel fade-up" style="animation-delay: 0.1s;">
+                <h2>Settings</h2>
+                <div class="form-group">
+                    <label>Rounds (Play each other X times)</label>
+                    <select id="roundsSelect">
+                        <option value="1">Single (1)</option>
+                        <option value="2">Double (2)</option>
+                        <option value="3">Triple (3)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tie-Breaker</label>
+                    <select id="tieBreakerSelect">
+                        <option value="gd">Goal Difference</option>
+                        <option value="h2h">Head-to-Head</option>
+                    </select>
+                </div>
+                <button id="generateBtn" class="btn primary-btn btn-block">Generate Schedule</button>
+            </div>
+
+            <div class="glass-panel teams-panel fade-up" style="animation-delay: 0.2s;">
+                <div class="panel-header">
+                    <h2>Teams (<span id="teamCount">0</span>)</h2>
+                    <button id="shuffleBtn" class="btn icon-btn" title="Shuffle Teams">🔀</button>
+                </div>
+                <form id="addTeamForm" class="add-team-form">
+                    <input type="text" id="newTeamInput" placeholder="New Team Name" required maxlength="25">
+                    <button type="submit" class="btn primary-btn">+</button>
+                </form>
+                <ul id="teamList" class="team-list">
+                    <!-- Teams injected via JS -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Center Panel: Schedule -->
+        <section class="main-panel glass-panel fade-up" style="animation-delay: 0.3s;">
+            <h2>League Schedule</h2>
+            <div id="scheduleContainer" class="schedule-container">
+                <!-- Matches injected via JS -->
+                <div class="placeholder-text">Generate a schedule to see matches.</div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Standings -->
+        <section class="main-panel glass-panel fade-up" style="animation-delay: 0.4s;">
+            <div class="panel-header">
+                <h2>League Standings</h2>
+                <span class="progress-text"><span id="completedMatches">0</span> / <span id="totalMatches">0</span> Matches</span>
+            </div>
+            <div class="table-responsive">
+                <table id="standingsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th class="text-left">Team</th>
+                            <th title="Played">P</th>
+                            <th title="Wins">W</th>
+                            <th title="Draws">D</th>
+                            <th title="Losses">L</th>
+                            <th title="Goals For">GF</th>
+                            <th title="Goals Against">GA</th>
+                            <th title="Goal Difference">GD</th>
+                            <th title="Points">Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standingsBody">
+                        <!-- Standings injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Playoff Section (Hidden by default) -->
+    <section id="playoffSection" class="glass-panel playoff-panel hidden">
+        <h2>Playoffs</h2>
+        <p class="subtitle">Top 3 Teams Advance. No draws allowed!</p>
+        <div class="bracket-container">
+            <div class="bracket-col qualifier-col">
+                <h3 class="bracket-title">Qualifier (2nd vs 3rd)</h3>
+                <div id="qualifierMatch" class="bracket-match">
+                    <!-- Qualifier Match injected via JS -->
+                </div>
+            </div>
+            <div class="bracket-connector">
+                <div class="flow-line"></div>
+            </div>
+            <div class="bracket-col final-col">
+                <h3 class="bracket-title">Grand Final</h3>
+                <div id="finalMatch" class="bracket-match">
+                    <!-- Final Match injected via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Champion Celebration Overlay -->
+    <div id="celebrationOverlay" class="celebration-overlay hidden">
+        <canvas id="confettiCanvas"></canvas>
+        <div class="champion-card glass-panel">
+            <button id="closeCelebration" class="btn icon-btn close-btn">✖</button>
+            <div class="trophy">🏆</div>
+            <h2 class="champ-subtitle">CHAMPION</h2>
+            <h1 id="championName" class="champ-title">Team Name</h1>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
